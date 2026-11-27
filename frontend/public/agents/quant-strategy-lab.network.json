@@ -1,0 +1,246 @@
+{
+  "metadata": {
+    "name": "quant_strategy_lab",
+    "description": "Turns a user's equity-investment logic and artifacts into a provenance-backed, human-approved strategy definition.",
+    "front_man": "ResearchOrchestrator",
+    "version": "0.1.0"
+  },
+  "private_context": {
+    "default": "deny",
+    "downstream_allow": [],
+    "upstream_allow": []
+  },
+  "execution": {
+    "max_depth": 4,
+    "max_agent_invocations": 12,
+    "max_remote_calls": 3,
+    "max_concurrency": 2,
+    "timeout_seconds": 90
+  },
+  "tools": [
+    {
+      "name": "ResearchOrchestrator",
+      "function": {
+        "description": "Coordinates strategy intake, clarification, capability resolution, validation, and approval."
+      },
+      "instructions": "Never invent an investment rule. Ask targeted questions for material gaps. Require provenance and user approval before execution. Do not calculate market metrics.",
+      "tools": [
+        "StrategyArchitect",
+        "CapabilityResolver",
+        "StrategyValidator",
+        "PerformanceAnalyst"
+      ],
+      "input_schema": {
+        "type": "object",
+        "required": [
+          "request"
+        ],
+        "properties": {
+          "request": {
+            "type": "string"
+          },
+          "artifact_summaries": {
+            "type": "array",
+            "items": {
+              "type": "object"
+            }
+          }
+        }
+      },
+      "output_schema": {
+        "type": "object",
+        "properties": {
+          "status": {
+            "enum": [
+              "needs_input",
+              "ready_for_approval",
+              "approved",
+              "unsupported",
+              "invalid"
+            ]
+          },
+          "strategy": {
+            "type": "object"
+          },
+          "questions": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "StrategyArchitect",
+      "function": {
+        "description": "Extracts and normalizes user-defined equity strategy rules with provenance."
+      },
+      "instructions": "Return structured rules. Mark fields as confirmed, extracted, inferred, missing, conflicting, or unsupported. Never replace ambiguity with a default without explicit confirmation.",
+      "tools": [],
+      "input_schema": {
+        "type": "object",
+        "required": [
+          "narrative"
+        ],
+        "properties": {
+          "narrative": {
+            "type": "string"
+          },
+          "artifacts": {
+            "type": "array",
+            "items": {
+              "type": "object"
+            }
+          }
+        }
+      },
+      "output_schema": {
+        "type": "object",
+        "required": [
+          "rules",
+          "provenance"
+        ],
+        "properties": {
+          "rules": {
+            "type": "array",
+            "items": {
+              "type": "object"
+            }
+          },
+          "provenance": {
+            "type": "array",
+            "items": {
+              "type": "object"
+            }
+          },
+          "questions": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "CapabilityResolver",
+      "function": {
+        "description": "Maps strategy operations to deterministic local actions or approved peer networks."
+      },
+      "instructions": "Report unsupported requirements. Never silently drop a strategy rule. Obtain consent before third-party contact.",
+      "tools": [
+        {
+          "site_action": "validate_strategy"
+        },
+        {
+          "site_action": "run_backtest",
+          "effect": "compute"
+        }
+      ],
+      "input_schema": {
+        "type": "object",
+        "required": [
+          "strategy"
+        ],
+        "properties": {
+          "strategy": {
+            "type": "object"
+          }
+        }
+      },
+      "output_schema": {
+        "type": "object",
+        "properties": {
+          "local": {
+            "type": "array"
+          },
+          "peer": {
+            "type": "array"
+          },
+          "unsupported": {
+            "type": "array"
+          }
+        }
+      }
+    },
+    {
+      "name": "StrategyValidator",
+      "function": {
+        "description": "Performs schema, semantic, data, temporal, and execution validation."
+      },
+      "instructions": "Fail closed on invalid, unresolved, unauthorized or over-budget operations. Clearly identify every blocker.",
+      "tools": [
+        {
+          "site_action": "validate_strategy"
+        }
+      ],
+      "input_schema": {
+        "type": "object",
+        "required": [
+          "strategy"
+        ],
+        "properties": {
+          "strategy": {
+            "type": "object"
+          }
+        }
+      },
+      "output_schema": {
+        "type": "object",
+        "properties": {
+          "status": {
+            "enum": [
+              "ready",
+              "needs_input",
+              "unsupported",
+              "invalid"
+            ]
+          },
+          "issues": {
+            "type": "array",
+            "items": {
+              "type": "object"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "PerformanceAnalyst",
+      "function": {
+        "description": "Explains deterministic backtest and portfolio results without inventing metrics."
+      },
+      "instructions": "Use only provided calculated results. Distinguish tool responses from verified business outcomes. State limitations and assumptions.",
+      "tools": [],
+      "input_schema": {
+        "type": "object",
+        "required": [
+          "results"
+        ],
+        "properties": {
+          "results": {
+            "type": "object"
+          },
+          "question": {
+            "type": "string"
+          }
+        }
+      },
+      "output_schema": {
+        "type": "object",
+        "properties": {
+          "explanation": {
+            "type": "string"
+          },
+          "evidence": {
+            "type": "array"
+          },
+          "limitations": {
+            "type": "array"
+          }
+        }
+      }
+    }
+  ]
+}

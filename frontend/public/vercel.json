@@ -1,0 +1,1 @@
+{"headers":[{"source":"/(agent-manifest.json|links.json|agents/(.*)|peer/(.*))","headers":[{"key":"Access-Control-Allow-Origin","value":"*"}]},{"source":"/(.*)","headers":[{"key":"X-Content-Type-Options","value":"nosniff"},{"key":"Referrer-Policy","value":"no-referrer"}]}]}

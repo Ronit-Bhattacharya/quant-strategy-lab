@@ -1,0 +1,24 @@
+{
+  "profile": "worldwide-agentic-web-mvp-0.2",
+  "site": {
+    "name": "Quant Agentic Strategy Lab",
+    "description": "User-defined equity strategy extraction and validation"
+  },
+  "networks": [
+    {
+      "name": "quant_strategy_lab",
+      "front_man": "ResearchOrchestrator",
+      "hocon": "./agents/quant-strategy-lab.network.json",
+      "description": "Extracts, validates, and prepares user-defined equity strategies"
+    }
+  ],
+  "inference": {
+    "mode": "visitor_or_site",
+    "byok_optional": true
+  },
+  "peer_policy": {
+    "default": "deny",
+    "allowed_origins": []
+  },
+  "links": "./links.json"
+}

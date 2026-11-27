@@ -1,0 +1,1 @@
+{"profile":"worldwide-agentic-web-mvp-0.2","site":{"name":"Quant Factor Peer"},"networks":[{"name":"factor_explainer","front_man":"FactorGuide","hocon":"./agents/factor-explainer.network.json"}],"peer_policy":{"default":"deny"}}

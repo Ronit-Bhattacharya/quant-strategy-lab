@@ -1,0 +1,8 @@
+{
+  "version": 1,
+  "networks": {
+    "quant_strategy_lab": {
+      "factor_explainer": "https://quant-factor-peer-65fmqbhif-ronit-bhattacharya.vercel.app/agents/factor_explainer"
+    }
+  }
+}
